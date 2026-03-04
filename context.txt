@@ -1,0 +1,578 @@
+Technology Overviews
+App design and UI
+Liquid Glass
+Adopting Liquid Glass
+Adopting Liquid Glass
+Find out how to bring the new material to your app.
+Overview
+If you have an existing app, adopting Liquid Glass doesn’t mean reinventing your app from the ground up. Start by building your app in the latest version of Xcode to see the changes. As you review your app, use the following sections to understand the scope of changes and learn how you can adopt these best practices in your interface.
+An image of a Mac, iPad, and iPhone showing the Mount Fuji landmark in the Landmarks app.
+See your app with Liquid Glass
+If your app uses standard components from SwiftUI, UIKit, or AppKit, your interface picks up the latest look and feel on the latest platform releases for iOS, iPadOS, macOS, tvOS, and watchOS. In Xcode, build your app with the latest SDKs, and run it on the latest platform releases to see the changes in your interface.
+Visual refresh
+Interfaces across Apple platforms feature a new dynamic material called Liquid Glass, which combines the optical properties of glass with a sense of fluidity. This material forms a distinct functional layer for controls and navigation elements. It affects how the interface looks, feels, and moves, adapting in response to a variety of factors to help bring focus to the underlying content.
+Leverage system frameworks to adopt Liquid Glass automatically. In system frameworks, standard components like bars, sheets, popovers, and controls automatically adopt this material. System frameworks also dynamically adapt these components in response to factors like element overlap and focus state. Take advantage of this material with minimal code by using standard components from SwiftUI, UIKit, and AppKit.
+Reduce your use of custom backgrounds in controls and navigation elements. Any custom backgrounds and appearances you use in these elements might overlay or interfere with Liquid Glass or other effects that the system provides, such as the scroll edge effect. Make sure to check any custom backgrounds in elements like split views, tab bars, and toolbars. Prefer to remove custom effects and let the system determine the background appearance, especially for the following elements:
+SwiftUI
+UIKit
+AppKit
+NavigationStack
+NavigationSplitView
+titleBar
+toolbar(content:)
+Test your interface with a variety of display and accessibility settings. Translucency and fluid morphing animations contribute to the look and feel of Liquid Glass, but can adapt to people’s needs. For example, people can choose a preferred look for Liquid Glass in their device’s settings, or turn on accessibility settings that reduce transparency or motion in the interface. These settings can remove or modify certain effects. If you use standard components from system frameworks, this experience adapts automatically. Ensure you test your app’s custom elements, colors, and animations with different configurations of these settings.
+Avoid overusing Liquid Glass effects. If you apply Liquid Glass effects to a custom control, do so sparingly. Liquid Glass seeks to bring attention to the underlying content, and overusing this material in multiple custom controls can provide a subpar user experience by distracting from that content. Limit these effects to the most important functional elements in your app. To learn more, read Applying Liquid Glass to custom views.
+SwiftUI
+UIKit
+AppKit
+glassEffect(_:in:)
+App icons
+App icons take on a design that’s dynamic and expressive. Updates to the icon grid result in a standardized iconography that’s visually consistent across devices and concentric with hardware and other elements across the system. App icons now contain layers, which dynamically respond to lighting and other visual effects the system provides. iOS, iPadOS, and macOS all now offer default (light), dark, clear, and tinted appearance variants, empowering people to personalize the look and feel of their Home Screen.
+A grid showing the Podcasts app icon in the six style variants: default, dark, clear (light), clear (dark), tinted (light), and tinted (dark).
+Reimagine your app icon for Liquid Glass. Apply key design principles to help your app icon shine:
+Provide a visually consistent, optically balanced design across the platforms your app supports.
+Consider a simplified design comprised of solid, filled, overlapping semi-transparent shapes.
+Let the system handle applying masking, blurring, and other visual effects, rather than factoring them into your design.
+The Podcasts app icon in iOS 18 using the light style.
+Podcasts icon in iOS 18
+The Podcasts app icon in iOS using the default style, shown before applying system effects. The design of the icon uses solid filled shapes instead of outlines, and multiple layers of varying opacity.
+Reimagined layered Podcasts icon
+The Podcasts app icon in iOS using the default style, shown with system effects applied.
+Reimagined layered Podcasts icon with system effects applied
+Design using layers. The system automatically applies effects like reflection, refraction, shadow, blur, and highlights to your icon layers. Determine which elements of your design make sense as foreground, middle, and background elements, then define separate layers for them. You can perform this task in the design app of your choice.
+Compose and preview in Icon Composer. Drag and drop app icon layers that you export from your design app directly into the Icon Composer app. Icon Composer lets you add a background, create layer groupings, adjust layer attributes like opacity, and preview your design with system effects and appearances. Icon Composer is available in the latest version of Xcode and for download from Apple Design Resources. To learn more, read Creating your app icon using Icon Composer.
+A screenshot of the Icon Composer app showing the Podcasts app icon in the default style.
+Preview against the updated grids. The system applies masking to produce your final icon shape — rounded rectangle for iOS, iPadOS, and macOS, and circular for watchOS. Keep elements centered to avoid clipping. Irregularly shaped icons receive a system-provided background. See how your app icon looks with the updated grids to determine whether you need to make adjustments. Download these grids from Apple Design Resources.
+Controls
+Controls have a refreshed look across platforms, and come to life when a person interacts with them. For controls like sliders and toggles, the knob transforms into Liquid Glass during interaction, and buttons fluidly morph into menus and popovers. The shape of the hardware informs the curvature of controls, so many controls adopt rounder forms to elegantly nestle into the corners of windows and displays. Controls also feature an option for an extra-large size, allowing more space for labels and accents.
+
+Play
+Slider
+
+Play
+Segmented control
+Review updates to control appearance and dimensions. If you use standard controls from system frameworks and don’t hard-code their layout metrics, your app adopts changes to shapes and sizes automatically when you rebuild your app with the latest version of Xcode. Review changes to the following controls and any others and make sure they continue to look at home with the rest of your interface:
+SwiftUI
+UIKit
+AppKit
+Button
+Toggle
+Slider
+Stepper
+Picker
+TextField
+Review your use of color in controls. Be judicious with your use of color in controls and navigation so they stay legible. If you do apply color to these elements, leverage system colors, or define a custom color with light and dark variants, and an increased contrast option for each variant.
+Check for crowding or overlapping of controls. Prefer to use standard spacing metrics instead of overriding them, and avoid overcrowding or layering Liquid Glass elements on top of each other.
+Optimize for legibility when content scrolls beneath controls. Scroll views offer a scroll edge effect that helps maintain sufficient legibility and contrast for controls by obscuring content that scrolls beneath them. System bars like toolbars adopt this behavior by default. If you use a custom bar with elements like controls, text, or icons that have content scrolling beneath them, you can register those views to use a scroll edge effect with these APIs:
+SwiftUI
+UIKit
+safeAreaBar(edge:alignment:spacing:content:)
+Consider aligning the shape of controls with other rounded elements throughout the interface. Across Apple platforms, the shape of the hardware informs the curvature, size, and shape of nested interface elements, including controls, sheets, popovers, windows, and more. Help maintain a sense of visual continuity in your interface by using rounded shapes that are concentric to their containers using these APIs:
+SwiftUI
+UIKit
+rect(corners:isUniform:)
+ConcentricRectangle
+Leverage new button styles. Instead of creating buttons with custom Liquid Glass effects, you can adopt the look and feel of the material with minimal code by using one of the following button style APIs:
+SwiftUI
+UIKit
+AppKit
+glass
+glassProminent
+glass(_:)
+Navigation
+Liquid Glass applies to the topmost layer of the interface, where you define your navigation. Key navigation elements like tab bars and sidebars float in this Liquid Glass layer to help people focus on the underlying content.
+A screenshot of the bottom half of an iPhone showing a tab bar as it appears in iOS 18 and earlier.
+Before
+A screenshot of the bottom half of an iPhone showing a tab bar as it appears in the latest version of iOS. The search tab appears in its own section at the trailing end of the tab bar.
+After
+Establish a clear navigation hierarchy. It’s more important than ever for your app to have a clear and consistent navigation structure that’s distinct from the content you provide. Ensure that you clearly separate your content from navigation elements, like tab bars and sidebars, to establish a distinct functional layer above the content layer.
+Consider adapting your tab bar into a sidebar automatically. If your app uses a tab-based navigation, you can allow the tab bar to adapt into a sidebar depending on the context by using the following APIs:
+SwiftUI
+UIKit
+sidebarAdaptable
+Consider using split views to build sidebar layouts with an inspector panel. Split views are optimized to create a consistent and familiar experience for sidebar and inspector layouts across platforms. You can use the following standard system APIs for split views to build these types of layouts with minimal code:
+SwiftUI
+UIKit
+AppKit
+NavigationSplitView
+inspector(isPresented:content:)
+Check content safe areas for sidebars and inspectors. If you have these types of components in your app’s navigation structure, audit the safe area compatibility of content next to the sidebar and inspector to help make sure underlying content is peeking through appropriately.
+Extend content beneath sidebars and inspectors. A background extension effect creates a sense of extending a background under a sidebar or inspector, without actually scrolling or placing content under it. A background extension effect mirrors the adjacent content to give the impression of stretching it under the sidebar, and applies a blur to maintain legibility of the sidebar or inspector. This effect is perfect for creating a full, edge-to-edge content experience in apps that use split views, such as for hero images on product pages.
+A screenshot of the Landmarks app showing the sidebar. The image next to the sidebar doesn't extend beneath it, so the sidebar floats above an empty background.
+Without background extension effect
+A screenshot of the Landmarks app showing the sidebar. The image next to the sidebar gives the impression of extending beneath it using the background extension effect.
+With background extension effect
+SwiftUI
+UIKit
+AppKit
+backgroundExtensionEffect()
+Choose whether to automatically minimize your tab bar in iOS. Tab bars can help elevate the underlying content by receding when a person scrolls up or down. You can opt into this behavior and configure the tab bar to minimize when a person scrolls down or up. The tab bar expands when a person scrolls in the opposite direction.
+SwiftUI
+UIKit
+TabView {
+    // ...
+}
+.tabBarMinimizeBehavior(.onScrollDown)
+Menus and toolbars
+Menus have a refreshed look across platforms. They adopt Liquid Glass, and menu items for common actions use icons to help people quickly scan and identify those actions. New to iPadOS, apps also have a menu bar for faster access to common commands.
+Adopt standard icons in menu items. For menu items that perform standard actions like Cut, Copy, and Paste, the system uses the menu item’s selector to determine which icon to apply. To adopt icons in those menu items with minimal code, make sure to use standard selectors.
+Match top menu actions to swipe actions. For consistency and predictability, make sure the actions you surface at the top of your contextual menu match the swipe actions you provide for the same item.
+Toolbars take on a Liquid Glass appearance, and provide a grouping mechanism for toolbar items, letting you choose which actions to display together.
+A screenshot of the bottom half of an iPhone showing a toolbar as it appears in iOS 18 and earlier.
+Before
+A screenshot of the bottom half of an iPhone showing a toolbar as it appears in the latest version of iOS.
+After
+Determine which toolbar items to group together. Group items that perform similar actions or affect the same part of the interface, and maintain consistent groupings and placement across platforms.
+A graphic that shows a toolbar with four buttons that all share a background: Undo, Redo, Markup, and More.
+Incorrect
+A graphic that shows a toolbar with the four buttons split into two groupings according to their functions. The Undo and Redo buttons share a background, and the Markup and More buttons share a background.
+Correct
+You can create a fixed spacer to separate items that share a background using these APIs:
+SwiftUI
+UIKit
+AppKit
+fixed
+ToolbarSpacer
+Find icons to represent common actions. Consider representing common actions in toolbars with standard icons instead of text. This approach helps declutter the interface and increase the ease of use for common actions. For consistency, don’t mix text and icons across items that share a background.
+Provide an accessibility label for every icon. Regardless of what you show in the interface, always specify an accessibility label for each icon. This way, people who prefer a text label can opt into this information by turning on accessibility features like VoiceOver or Voice Control.
+Audit toolbar customizations. Review anything custom you do to display items in your toolbars, like your use of fixed spacers or custom items, as these can appear inconsistent with system behavior.
+Check how you hide toolbar items. If you see an empty toolbar item without any content, your app might be hiding the view in the toolbar item instead of the item itself. Instead, hide the entire toolbar item, using these APIs:
+SwiftUI
+UIKit
+AppKit
+hidden(_:)
+Windows and modals
+Windows adopt rounder corners to fit controls and navigation elements. In iPadOS, apps show window controls and support continuous window resizing. Instead of transitioning between specific preset sizes, windows resize fluidly down to a minimum size.
+Support arbitrary window sizes. Allow people to resize their window to the width and height that works for them, and adjust your content accordingly.
+Use split views to allow fluid resizing of columns. To support continuous window resizing, split views automatically reflow content for every size using beautiful, fluid transitions. Make sure to use standard system APIs for split views to get these animations with minimal code:
+SwiftUI
+UIKit
+AppKit
+NavigationSplitView
+Use layout guides and safe areas. Make sure you specify safe areas for your content so the system can automatically adjust the window controls and title bar in relation to your content.
+Modal views like sheets and action sheets adopt Liquid Glass. Sheets feature an increased corner radius, and half sheets are inset from the edge of the display to allow content to peek through from beneath them. When a half sheet expands to full height, it transitions to a more opaque appearance to help maintain focus on the task.
+Check the content around the edges of sheets. Inside the sheet, check for content and controls that might appear too close to rounder sheet corners. Outside the sheet, check that any content peeking through between the inset sheet and display edge looks as you expect.
+Audit the backgrounds of sheets and popovers. Check whether you add a visual effect view to your popover’s content view, and remove those custom background views to provide a consistent experience with other sheets across the system.
+An action sheet originates from the element that initiates the action, instead of from the bottom edge of the display. When active, an action sheet also lets people interact with other parts of the interface.
+Specify the source of an action sheet. Position an action sheet’s anchor next to the control it originates from. Make sure to set the source view or item to indicate where to originate the action sheet and create the inline appearance.
+SwiftUI
+UIKit
+AppKit
+confirmationDialog(_:isPresented:titleVisibility:presenting:actions:)
+Organization and layout
+Style updates to list-based layouts help you organize and showcase your content so it can shine through the Liquid Glass layer. To give content room to breathe, organizational components like lists, tables, and forms have a larger row height and padding. Sections have an increased corner radius to match the curvature of controls across the system.
+A screenshot of an iPhone showing a grouped list layout as it appears in iOS 18 and earlier.
+Before
+A screenshot of an iPhone showing a grouped list layout as it appears in the latest version of iOS.
+After
+Check capitalization in section headers. Lists, tables, and forms optimize for legibility by adopting title-style capitalization for section headers. This means section headers no longer render entirely in capital letters regardless of the capitalization you provide. Make sure to update your section headers to title-style capitalization to match your app’s text to this systemwide convention.
+Adopt forms to take advantage of layout metrics across platform. Use SwiftUI forms with the grouped form style to automatically update your form layouts.
+Search
+Platform conventions for location and behavior of search optimize the experience for each device and use case. To provide an engaging search experience in your app, review these search design conventions.
+A graphic of an iPad showing search in a toolbar in the upper trailing corner.
+Search in a toolbar on iPad
+A graphic of an iPhone showing search in a toolbar at the bottom of the screen.
+Search in a toolbar on iPhone
+Check the keyboard layout when activating your search interface. In iOS, when a person taps a search field to give it focus, it slides upwards as the keyboard appears. Test this experience in your app to make sure the search field moves consistently with other apps and system experiences.
+Use semantic search tabs. If your app’s search appears as part of a tab bar, make sure to use the standard system APIs for indicating which tab is the search tab. The system automatically separates the search tab from other tabs and places it at the trailing end to make your search experience consistent with other apps and help people find content faster.
+SwiftUI
+UIKit
+Tab(role: .search) {
+    // ...
+}
+Platform considerations
+Liquid Glass can have a distinct appearance and behavior across different platforms, contexts, and input methods. Test your app across devices to understand how the material looks and feels across platforms.
+In watchOS, adopt standard button styles and toolbar APIs. Liquid Glass changes are minimal in watchOS, so they appear automatically when you open your app on the latest release even if you don’t build against the latest SDK. However, to make sure your app picks up this appearance, adopt standard toolbar APIs and button styles from watchOS 10.
+In tvOS, adopt standard focus APIs. Across apps and system experiences in tvOS, standard buttons and controls take on a Liquid Glass appearance when focus moves to them. For consistency with the system experience, consider applying these effects to custom controls in your app when they gain focus by adopting the standard focus APIs. Apple TV 4K (2nd generation) and newer models support Liquid Glass effects. On older devices, your app maintains its current appearance.
+SwiftUI
+UIKit
+focusable(_:)
+isFocused
+Combine custom Liquid Glass effects to improve rendering performance. If you apply these effects to custom elements, make sure to combine them using a GlassEffectContainer, which helps optimize performance while fluidly morphing Liquid Glass shapes into each other.
+Performance test your app across platforms. It’s a good idea to regularly assess and improve your app’s performance, and building your app with the latest SDKs provides an opportunity to check in. Profile your app to gather information about its current performance and find any opportunities for improving the user experience. To learn more, read Improving your app’s performance.
+To update and ship your app with the latest SDKs while keeping your app as it looks when built against previous versions of the SDKs, you can add the UIDesignRequiresCompatibility key to your project’s Info pane.
+
+Technology Overviews
+App design and UI
+Liquid Glass
+Liquid Glass
+Learn how to design and develop beautiful interfaces that leverage Liquid Glass.
+Introduction to Liquid Glass
+Interfaces across Apple platforms feature a new dynamic material called Liquid Glass, which combines the optical properties of glass with a sense of fluidity. Learn how to adopt this material and embrace the design principles of Apple platforms to create beautiful interfaces that establish hierarchy, create harmony, and maintain consistency across devices and platforms.
+An image of a Mac, iPad, and iPhone showing different screens in the Maps app.
+Standard components from SwiftUI, UIKit, and AppKit like controls and navigation elements pick up the appearance and behavior of this material automatically. You can also implement these effects in custom interface elements.
+Adopting Liquid Glass
+If you have an existing app, adopting Liquid Glass doesn’t mean reinventing your app from the ground up. Start by building your app in the latest version of Xcode to see the changes. Then, follow best practices in your interface to help your app look right at home on Apple platforms.
+Embrace the visual refresh for materials, controls, and app icons.
+Provide a universal navigation and search experience across platforms.
+Ensure your interface’s organization and layout looks consistent with other apps and system experiences.
+Adopt best practices for windows, modals, menus, and toolbars.
+Test your app to ensure it provides a great experience across platforms.
+To learn more, read Adopting Liquid Glass.
+A screenshot of the bottom half of an iPhone showing a toolbar as it appears in iOS 18 and earlier.
+Before
+A screenshot of the bottom half of an iPhone showing a toolbar as it appears in the latest version of iOS.
+After
+Sample code
+The Landmarks app showcases how to create a beautiful and engaging user experience using SwiftUI and Liquid Glass. Explore how the Landmarks app implements the look and feel of the Liquid Glass material throughout its interface.
+A screenshot of the Landmarks app running on an iPad. The app is showing the Mount Fuji landmark with the sidebar on the leading side.
+Configure an app icon with Icon Composer.
+Create an edge-to-edge content experience with the background extension effect.
+Enhance the edge-to-edge content experience by extending horizontal scroll views under a sidebar or inspector.
+Make your interface adaptable to changing window sizes.
+Explore search conventions across platforms.
+Apply Liquid Glass effects to custom interface elements and animations.
+To learn more, see Landmarks: Building an app with Liquid Glass.
+Design principles
+The Human Interface Guidelines contains guidance and best practices that can help you design a great experience for any Apple platform. Browse the HIG to discover more about adapting your interface for Liquid Glass.
+Define a layout and choose a navigation structure that puts the most important content in focus.
+Reimagine your app icon with simple, bold layers that offer dimensionality and consistency across devices and appearances.
+Be judicious with your use of color in controls and navigation so they stay legible and allow your content to infuse them and shine through.
+Ensure interface elements fit in with software and hardware design across devices.
+Adopt standard iconography and predictable action placement across platforms.
+To learn more, read the Human Interface Guidelines.
+
+Human Interface Guidelines
+
+The HIG contains guidance and best practices that can help you design a great experience for any Apple platform.
+As you design interfaces for Apple platforms, keep these principles in mind:
+A conceptual graphic of two circular buttons arranged vertically on the leading side of a capsule-shape vertical item grouping. Those three elements are set atop a larger rounded square.
+Hierarchy
+Establish a clear visual hierarchy where controls and interface elements elevate and distinguish the content beneath them.
+A conceptual graphic of a circular button on the leading side of a capsule-shape item grouping.
+Harmony
+Align with the concentric design of the hardware and software to create harmony between interface elements, system experiences, and devices.
+A conceptual graphic of a circular button.
+Consistency
+Adopt platform conventions to maintain a consistent design that continuously adapts across window sizes and displays.
+For developer guidance, see Adopting Liquid Glass.
+Design fundamentals
+A sketch of the App Store icon. The image is tinted yellow to subtly reflect the yellow in the original six-color Apple logo.
+App icons
+A sketch of a paint palette, suggesting the use of color. The image is tinted yellow to subtly reflect the yellow in the original six-color Apple logo.
+Color
+A sketch of overlapping squares, suggesting the use of transparency to hint at background content. The image is tinted yellow to subtly reflect the yellow in the original six-color Apple logo.
+Materials
+A sketch of a small rectangle in the upper-left quadrant of a larger rectangle, suggesting the position of a user interface element within a window. The image is overlaid with rectangular and circular grid lines and is tinted yellow to subtly reflect the yellow in the original six-color Apple logo.
+Layout
+A sketch of the Command key icon. The image is tinted yellow to subtly reflect the yellow in the original six-color Apple logo.
+Icons
+A sketch of the Accessibility icon. The image is tinted yellow to subtly reflect the yellow in the original six-color Apple logo.
+Accessibility
+New and updated
+A sketch of two side-by-side windows in a split view arrangement, suggesting multitasking. The image is tinted orange to subtly reflect the orange in the original six-color Apple logo.
+Multitasking
+A stylized representation of the macOS menu bar displaying a selected menu. The image is tinted red to subtly reflect the red in the original six-color Apple logo.
+The menu bar
+A stylized representation of top and bottom toolbars. The image is tinted red to subtly reflect the red in the original six-color Apple logo.
+Toolbars
+A stylized representation of a search field containing placeholder text and a dictation icon. The image is tinted red to subtly reflect the red in the original six-color Apple logo.
+Search fields
+A sketch of the Game Center icon. The image is tinted blue to subtly reflect the blue in the original six-color Apple logo.
+Game Center
+A sketch of a pencil surrounded by sparkly stars, suggesting generative intelligence. The image is tinted blue to subtly reflect the blue in the original six-color Apple logo.
+Generative AI
+Topics
+
+Getting started
+Create an app or game that feels at home on every platform you support.
+Learn More
+
+Foundations
+Understand how fundamental design elements help you create rich experiences.
+Learn More
+
+Patterns
+Get design guidance for supporting common user actions, tasks, and experiences.
+Learn More
+
+Components
+Learn how to use and customize system-defined components to give people a familiar and consistent experience.
+Learn More
+
+Inputs
+Learn about the various methods people use to control your app or game and enter data.
+Learn More
+
+Technologies
+Discover the Apple technologies, features, and services you can integrate into your app or game.
+Learn More
+
+SwiftUI
+Landmarks: Building an app with Liquid Glass
+Sample Code
+Landmarks: Building an app with Liquid Glass
+Enhance your app experience with system-provided and custom Liquid Glass.
+Download
+iOS 26.0+
+iPadOS 26.0+
+Mac Catalyst 26.0+
+macOS 26.0+
+Xcode 26.0+
+Overview
+Landmarks is a SwiftUI app that demonstrates how to use the new dynamic and expressive design feature, Liquid Glass. The Landmarks app lets people explore interesting sites around the world. Whether it’s a national park near their home or a far-flung location on a different continent, the app provides a way for people to organize and mark their adventures and receive custom activity badges along the way. Landmarks runs on iPad, iPhone, and Mac.
+An image of screenshots of the landmark detail view for Mount Fuji in the Landmarks app, in a Mac, iPad, and iPhone.
+Landmarks uses a NavigationSplitView to organize and navigate to content in the app, and demonstrates several key concepts to optimize the use of Liquid Glass:
+Stretching content behind the sidebar and inspector with the background extension effect.
+Extending horizontal scroll views under a sidebar or inspector.
+Leveraging the system-provided glass effect in toolbars.
+Applying Liquid Glass effects to custom interface elements and animations.
+Building a new app icon with Icon Composer.
+The sample also demonstrates several techniques to use when changing window sizes, and for adding global search.
+Apply a background extension effect
+The sample applies a background extension effect to the featured landmark header in the top view, and the main image in the landmark detail view. This effect extends and blurs the image under the sidebar and inspector when they’re open, creating a full edge-to-edge experience.
+An image of the landmark detail view for Mount Fuji in the Landmarks app on an iPad, with the sidebar visible.
+To achieve this effect, the sample creates and configures an Image that extends to both the leading and trailing edges of the containing view, and applies the backgroundExtensionEffect() modifier to the image. For the featured image, the sample adds an overlay with a headline and button after the modifier, so that only the image extends under the sidebar and inspector.
+Note
+The sample also extends the image beyond the top safe area, and adds logic to interactively extend the image when you scroll down beyond the view’s bounds. While this improves the experience of the image in the app, it isn’t required to implement the background extension effect.
+For more information, see Landmarks: Applying a background extension effect.
+Extend horizontal scrolling under the sidebar
+Within each continent section in LandmarksView, an instance of LandmarkHorizontalListView shows a horizontally scrolling list of landmark views. When open, the landmark views can scroll underneath the sidebar or inspector.
+To achieve this effect, the app aligns the scroll views next to the leading and trailing edges of the containing view.
+An image of the landmarks view on an iPad, with the sidebar visible and some landmarks visible under the sidebar.
+For more information, see Landmarks: Extending horizontal scrolling under a sidebar or inspector.
+Refine the Liquid Glass in the toolbar
+In LandmarkDetailView, the sample adds toolbar items for:
+sharing a landmark
+adding or removing a landmark from a list of Favorites
+adding or removing a landmark from Collections
+showing or hiding the inspector
+The system applies Liquid Glass to toolbar items automatically:
+An image of the landmark detail view for Mount Fuji on an iPad, with the toolbar and a portion of the sidebar visible. The toolbar items show the Liquid Glass effect. From the leading to trailing edge, there is a back button, share button, favorite button, collections button, info button, and a search bar.
+The sample also organizes the toolbar into related groups, instead of having all the buttons in one group. For more information, see Landmarks: Refining the system provided Liquid Glass effect in toolbars.
+Display badges with Liquid Glass
+Badges provide people with a visual indicator of the activities they’ve recorded in the Landmarks app. When a person completes all four activities for a landmark, they earn that landmark’s badge. The sample uses custom Liquid Glass elements with badges, and shows how to coordinate animations with Liquid Glass.
+An image of the landmarks view on an iPhone, with the badges view visible over some landmarks.
+To create a custom Liquid Glass badge, Landmarks uses a view with an Image to display a system symbol image for the badge. The badge has a background hexagon Image filled with a custom color. The badge view uses the glassEffect(_:in:) modifier to apply Liquid Glass to the badge.
+To demonstrate the morphing effect that the system provides with Liquid Glass animations, the sample organizes the badges and the toggle button into a GlassEffectContainer, and assigns each badge a unique glassEffectID(_:in:).
+For more information, see Landmarks: Displaying custom activity badges. For information about building custom views with Liquid Glass, see Applying Liquid Glass to custom views.
+Create the app icon with Icon Composer
+Landmarks includes a dynamic and expressive app icon composed in Icon Composer. You build app icons with four layers that the system uses to produce specular highlights when a person moves their device, so that the icon responds as if light was reflecting off the glass. The Settings app allows people to personalize the icon by selecting light, dark, clear, or tinted variants of your app icon as well.
+For more information on creating a new app icon, see Creating your app icon using Icon Composer.
+For design guidance, see Human Interface Guidelines > App icons.
+Topics
+App features
+Landmarks: Applying a background extension effect
+Configure an image to blur and extend under a sidebar or inspector panel.
+Landmarks: Extending horizontal scrolling under a sidebar or inspector
+Improve your horizontal scrollbar’s appearance by extending it under a sidebar or inspector.
+Landmarks: Refining the system provided Liquid Glass effect in toolbars
+Organize toolbars into related groupings to improve their appearance and utility.
+Landmarks: Displaying custom activity badges
+Provide people with a way to mark their adventures by displaying animated custom activity badges.
+
+Xcode
+Source editor
+Writing code with intelligence in Xcode
+Article
+Writing code with intelligence in Xcode
+Generate code, fix bugs fast, and learn as you go with intelligence built directly into Xcode.
+Overview
+The coding intelligence features in Xcode help you write code, navigate unfamiliar codebases, find opportunities for new features, fix or refactor existing code, and generate documentation along the way.
+A screenshot of the project editor with the coding assistant in the sidebar on the left and a source file open in the source editor on the right. The coding assistant shows a prompt that asks to change the code and a response from the model.
+You interact with a large language model using natural language prompts to ask questions and give instructions. The model refines the responses to your prompts based on your previous interactions and project context. You stay in control over changes to your project by applying suggestions automatically or reviewing and applying them selectively yourself. Xcode maintains a history of your conversations with the model so that you can review past responses, track changes, and return to any previous state of your project.
+If you use an agentic coding tool, Xcode can refine and iterate on a goal with less guidance and perform actions, such as fixing build errors after writing code.
+Display the coding assistant and choose a third-party product
+In the upper-left corner of the toolbar, click the button to the right of the navigator button to open the coding assistant area in the sidebar or press Command-0. Here, you can enter prompts, see responses, start and navigate between conversations, rollback changes, and more.
+A screenshot that shows the coding assistant sidebar cropped with a sample prompt and response displayed. The screenshot is annotated with callouts for the buttons, menus, and areas of the coding assistant.
+If a Set Up button appears in the sidebar, click the button and enable a coding intelligence product in Xcode > Settings > Intelligence, as described in Setting up coding intelligence.
+In the coding assistant, click the button on the right of the Start New Conversation button on the toolbar and choose a product from the pop-up menu. The product that you choose appears in the message text field.
+If you choose an agentic coding tool that you enable in Intelligence settings, it automatically has access to Xcode capabilities, such as building your app, searching Apple documentation, adding entitlements, and more.
+Explore unfamiliar code
+At any time, you can ask Xcode to explain code and find files to implement a new feature or just to familiarize yourself with some code. For example, if you download the Landmarks sample app, you can select code and ask questions, such as:
+What does this app do?
+A screenshot of the coding assistant in the sidebar and a source file open in the source editor on the right. The coding assistant shows the results of entering the prompt, What does this app do? in the conversation area.
+Xcode responds under your prompt in the conversation area of the coding assistant. The response may contain content that you can interact with. For example, if the response references a filename, click the arrow button next to the filename to open it in the source editor. To continue the conversation with the coding assistant, enter follow-up prompts, like:
+Tell me more about the views that display this object
+When you enter another prompt, the coding assistant appends your prompt and response to the conversation. Xcode maintains an entire transcript of your interactions with the model so you can refer back to them.
+Learn about symbols and code
+In the source editor, Control-click a symbol or code selection and press Command-Option-0 or choose Show Coding Tools > Show Coding Tools from the contextual menu. Then click Explain, or enter a more specific prompt in the coding tools popover. The coding assistant displays the prompt and its response in the conversation area.
+A screenshot that shows the Project navigator in the sidebar and the source editor on the right with a code snippet selected and the Show Coding Tools popover displayed with the Explain button.
+Alternatively, click the coding assistant button in the source editor gutter to display the coding tools popover.
+Generate or modify code
+Give Xcode specific instructions on how to generate or modify code. If you aren’t getting the result you expected, try breaking down your question or adding more detailed instruction. Between each prompt, review and validate the code changes with a preview or playground, and continue iterating on your app by adjusting your prompts to get the behavior you’re looking for.
+For example, if you’re new to Swift and SwiftUI, you can code along with the modifications that Xcode makes. Start with a Swift app that you create from a template and instruct Xcode to make incremental changes, such as:
+Add properties and methods to a class
+Create a list view and wrap it in a NavigationStack
+Add the ability to edit the properties of items in the list view
+Change the list view to a table view showing all the properties
+While working on a response, Xcode displays progress messages in the message text field before posting its response in the conversation area. The response may contain a description of the changes, including some steps or code changes.
+A screenshot of the coding assistant in the sidebar on the left and a file opened in the source editor on the right. The coding assistant shows the prompt, a code snippet, and a description of the changes.
+The changes may go beyond what you asked for or build on your previous prompts. The response may contain next steps and ask you a follow-up question. Xcode puts you in control, where you lead and redirect the conversation as needed to steer the model in the direction you’d like to go.
+You can either answer the question (continue the conversation with the assistant) or enter a new prompt.
+To generate code about specific symbols while in the source editor, you can use the coding tools popover. Control-click a symbol and choose Show Coding Tools > Show Coding Tools from the contextual menu, then enter a prompt in the coding tools popover.
+Apply changes to your code
+You can see code changes that Xcode automatically applies to your files as file snippets in the conversation. These snippets show the modified or added file, and clicking on them takes you to that specific change in the source editor.
+Tip
+Use snippets to navigate through all of the changes that Xcode applies and review them in the source editor.
+If you want Xcode to automatically edit your code, turn on Automatically Apply Changes by clicking the button at the lower-right corner of the sidebar. The response may contain content that you can interact with. For example, click a code listing to open changes in the source editor. Xcode uses multicolor change bars to highlight the lines of code that it changes using coding intelligence.
+To undo changes, click Revert above the message text field. To reapply the changes, click Reapply. Alternatively, click the History button in the upper-right corner of the sidebar, to see a history of changes and roll them back by prompt (see Rollback changes using the conversation history).
+If you turn the automatically apply button off, Xcode proposes changes to your code instead of applying them and labels them as “Proposed Changes” in the conversation. The response may describe the code changes that the assistant suggests and contain proposed code that you can selectively apply or paste into your files. To apply a proposed change, click the code in the response and click Apply. To apply all the suggested changes, click the Apply button above the message text field.
+A screenshot that shows the coding assistant on the left containing a proposed changes response with the source code opened on the right highlighting the proposed changes with a multicolor change bar in the gutter.
+Customize the context of your prompts
+By default, Xcode automatically gathers relevant context to send to the model, based on your prompt and the conversation history. In addition to the automatic context, you can reference specific symbols and files, upload attachments, or refer to a selection in the source editor by mentioning it in your prompt.
+You can add specific references to symbols and files by typing the @ character and choosing a symbol or file:
+A screenshot that highlights the coding assistant at the bottom of the sidebar. There’s an at-character in the message text field, and a completion menu shows suggested symbols and filenames the person can use.
+To add additional files from outside your project, choose “Upload files” from the Attachments pop-up menu in the lower-left corner, under the message text field, and select the files to upload from the dialog.
+The Project Context button in the lower-right corner of the sidebar is on by default. This allows Xcode to share relevant code and other context from your project with the model. To see the files and search terms that Xcode used, click the information icon next to Project Context if it appears in the response. To narrow the scope of the project files, turn off the automatic search feature and add explicit references to files and symbols in your prompt.
+A screenshot of the coding assistant in the sidebar on the left and the source editor on the right with the Project Context information popover overlaying both panes.
+Generate playgrounds and previews
+Playgrounds and previews are a great way to experiment with new code without modifying your app. Use playgrounds to run and display code snippets in the canvas, and use previews to validate UI code across platforms. Xcode generates playground and preview code that may contain sample data to help you better understand and visualize the code in the canvas.
+To add a playground macro to your project, open coding tools and choose Generate a Playground:
+A screenshot that shows the Show Coding Tools popover open and the Generate a Playground button highlighted.
+Xcode shows the results of the playground, and for SwiftUI files, the previews, in the canvas area. If the canvas isn’t open, choose Editor > Canvas to show it, then click Resume.
+A screenshot that shows the Project navigator in the sidebar, a file opened in the source editor with the playground code generated, and the playground run in the canvas on the right.
+To learn more about the playground macro, see Running code snippets using the playground macro. For previews, see Previewing your app’s interface in Xcode.
+Fix your code
+If you encounter a compilation warning or error while building your app, Xcode may be able to generate a fix for you.
+The source editor highlights any issues with a red underline and presents an issue summary and icon. Click the icon to show more information about the issue, then click Generate next to “Generate Fix for Issue”. Xcode applies the model-generated change and shows the fix in the coding assistant.
+A screenshot that shows the issue navigator on the left with an issue selected and a file open in the source editor with a Fix-it dialog with the syntax error message and a Generate button.
+Generate documentation
+Let Xcode draft your API documentation for you. Select a symbol in the source editor and click the coding intelligence icon that appears. In the dialog, click Document.
+A screenshot of the Project navigator on the left, a file open in the source editor with generated DocC style comments above the structure name.
+Xcode can add doc://com.apple.documentation/documentation/DocC-style comments to the source file above the symbol. For example, select a class and Xcode adds documentation for the class, its properties and methods, including the method parameters.
+Xcode displays coding intelligence controls at the bottom of the source editor that summarizes the change. To see the response in the conversation area of the coding assistant, click the coding assistant button. To undo changes, click the Revert button.
+A screenshot of the coding assistant dialog that appears in the source editor.
+To view your documentation in Xcode, choose Product > Build Documentation.
+Browse previous conversations
+At any time you can review the conversations you have with the coding assistant. A conversation is a thread of prompts and responses that appears in the conversation area. For example, you can ask the model to make a series of changes for a feature you’re working on in the same conversation. Then create a new conversation for another feature that’s in a different part of your code.
+You can manage your conversations in the conversation area or using the Conversation pop-up menu in the toolbar to:
+Review prompts and responses in the same conversation by scrolling up or down in the list of prompts.
+Show or hide a response by clicking the disclosure triangle to the right of the prompt.
+Jump to a recent or previous conversation by choosing the conversation from the menu.
+Remove previous conversations by choosing Clear All from the menu.
+Start a new conversation by clicking the Start New Conversation button on the far left in the toolbar, then enter a prompt in the message text field below.
+Choose a model by clicking the New Conversation With button on the left in the toolbar.
+A screenshot that shows the coding assistant area with the conversation pop-up menu open and containing multiple conversations and previous conversations to choose from.
+Rollback changes using the conversation history
+Use the conversation history that Xcode maintains to rollback changes to a known state of your project, or to review changes across multiple files in your project.
+To rollback changes in a conversation by prompt, choose the conversation from the Conversation pop-up menu and click the History button. Xcode shows a chronological list of your prompts with a slider on the right. Move the slider from the bottom to the top to unwind changes in the order that you made them. Move the slider up to remove changes, that Xcode shows on the right, and move the slider down to restore changes in the next prompt.
+A screenshot that shows the History view in the sidebar with the slider on the right, and the Cancel and Restore buttons below. The changes for the current state are in the source editor to the right.
+Xcode retains all the edits it made after that state in case you decide to roll forward any changes later. After scrubbing back to the point you would like to restore to, click the Restore button to update your project files to the state from this point on. To keep all the changes in a conversation regardless of the current slider position, click Cancel.
+Note
+To use the History feature, your project must have a Git repository. If you don’t have a repository, click the Create Repository button that appears when you click the History button. Alternatively, choose Integrate > New Git Repository to create a local repository. Xcode doesn’t make changes to your repository, but its history relies on your project’s Git history for reference purposes.
+Foundation Models
+Generating content and performing tasks with Foundation Models
+Article
+Generating content and performing tasks with Foundation Models
+Enhance the experience in your app by prompting an on-device large language model.
+Overview
+The Foundation Models framework lets you tap into the on-device large models at the core of Apple Intelligence. You can enhance your app by using generative models to create content or perform tasks. The framework supports language understanding and generation based on model capabilities.
+For design guidance, see Human Interface Guidelines > Technologies > Generative AI.
+Understand model capabilities
+When considering features for your app, it helps to know what the on-device language model can do. The on-device model supports text generation and understanding that you can use to:
+Capability
+Prompt example
+Summarize
+“Summarize this article.”
+Extract entities
+“List the people and places mentioned in this text.”
+Understand text
+“What happens to the dog in this story?”
+Refine or edit text
+“Change this story to be in second person.”
+Classify or judge text
+“Is this text relevant to the topic ‘Swift’?”
+Compose creative writing
+“Generate a short bedtime story about a fox.”
+Generate tags from text
+“Provide two tags that describe the main topics of this text.”
+Generate game dialog
+“Respond in the voice of a friendly inn keeper.”
+The on-device language model may not be suitable for handling all requests, like:
+Capabilities to avoid
+Prompt example
+Do basic math
+“How many b’s are there in bagel?”
+Create code
+“Generate a Swift navigation list.”
+Perform logical reasoning
+“If I’m at Apple Park facing Canada, what direction is Texas?”
+The model can complete complex generative tasks when you use guided generation or tool calling. For more on handling complex tasks, or tasks that require extensive world-knowledge, see Generating Swift data structures with guided generation and Expanding generation with tool calling.
+Check for availability
+Before you use the on-device model in your app, check that the model is available by creating an instance of SystemLanguageModel with the default property.
+Model availability depends on device factors like:
+The device must support Apple Intelligence.
+The device must have Apple Intelligence turned on in Settings.
+Note
+It can take some time for the model to download and become available when a person turns on Apple Intelligence.
+Always verify model availability first, and plan for a fallback experience in case the model is unavailable.
+struct GenerativeView: View {
+    // Create a reference to the system language model.
+    private var model = SystemLanguageModel.default
+
+
+    var body: some View {
+        switch model.availability {
+        case .available:
+            // Show your intelligence UI.
+        case .unavailable(.deviceNotEligible):
+            // Show an alternative UI.
+        case .unavailable(.appleIntelligenceNotEnabled):
+            // Ask the person to turn on Apple Intelligence.
+        case .unavailable(.modelNotReady):
+            // The model isn't ready because it's downloading or because of other system reasons.
+        case .unavailable(let other):
+            // The model is unavailable for an unknown reason.
+        }
+    }
+}
+Create a session
+After confirming that the model is available, create a LanguageModelSession object to call the model. For a single-turn interaction, create a new session each time you call the model:
+// Create a session with the system model.
+let session = LanguageModelSession()
+For a multiturn interaction — where the model retains some knowledge of what it produced — reuse the same session each time you call the model.
+Provide a prompt to the model
+A Prompt is an input that the model responds to. Prompt engineering is the art of designing high-quality prompts so that the model generates a best possible response for the request you make. A prompt can be as short as “hello”, or as long as multiple paragraphs. The process of designing a prompt involves a lot of exploration to discover the best prompt, and involves optimizing prompt length and writing style.
+When thinking about the prompt you want to use in your app, consider using conversational language in the form of a question or command. For example, “What’s a good month to visit Paris?” or “Generate a food truck menu.”
+Write prompts that focus on a single and specific task, like “Write a profile for the dog breed Siberian Husky”. When a prompt is long and complicated, the model takes longer to respond, and may respond in unpredictable ways. If you have a complex generation task in mind, break the task down into a series of specific prompts.
+You can refine your prompt by telling the model exactly how much content it should generate. A prompt like, “Write a profile for the dog breed Siberian Husky” often takes a long time to process as the model generates a full multi-paragraph essay. If you specify “using three sentences”, it speeds up processing and generates a concise summary. Use phrases like “in a single sentence” or “in a few words” to shorten the generation time and produce shorter text.
+// Generate a longer response for a specific command.
+let simple = "Write me a story about pears."
+
+
+// Quickly generate a concise response.
+let quick = "Write the profile for the dog breed Siberian Husky using three sentences."
+Provide instructions to the model
+Instructions help steer the model in a way that fits the use case of your app. The model obeys prompts at a lower priority than the instructions you provide. When you provide instructions to the model, consider specifying details like:
+What the model’s role is; for example, “You are a mentor,” or “You are a movie critic”.
+What the model should do, like “Help the person extract calendar events,” or “Help the person by recommending search suggestions”.
+What the style preferences are, like “Respond as briefly as possible”.
+What the possible safety measures are, like “Respond with ‘I can’t help with that’ if you’re asked to do something dangerous”.
+Use content you trust in instructions because the model follows them more closely than the prompt itself. When you initialize a session with instructions, it affects all prompts the model responds to in that session. Instructions can also include example responses to help steer the model. When you add examples to your prompt, you provide the model with a template that shows the model what a good response looks like.
+Generate a response
+To call the model with a prompt, call respond(to:options:) on your session. The response call is asynchronous because it may take a few seconds for the on-device foundation model to generate the response.
+let instructions = """
+    Suggest five related topics. Keep them concise (three to seven words) and make sure they \
+    build naturally from the person's topic.
+    """
+
+
+let session = LanguageModelSession(instructions: instructions)
+
+
+let prompt = "Making homemade bread"
+let response = try await session.respond(to: prompt)
+Note
+A session can only handle a single request at a time, and causes a runtime error if you call it again before the previous request finishes. Check isResponding to verify the session is done processing the previous request before sending a new one.
+Instead of working with raw string output from the model, the framework offers guided generation to generate a custom Swift data structure you define. For more information about guided generation, see Generating Swift data structures with guided generation.
+When you make a request to the model, you can provide custom tools to help the model complete the request. If the model determines that a Tool can assist with the request, the framework calls your Tool to perform additional actions like retrieving content from your local database. For more information about tool calling, see Expanding generation with tool calling
+Consider context size limits per session
+The context window size is a limit on how much data the model can process for a session instance. A token is a chunk of text the model processes, and the system model supports up to 4,096 tokens. A single token corresponds to three or four characters in languages like English, Spanish, or German, and one token per character in languages like Japanese, Chinese, or Korean. In a single session, the sum of all tokens in the instructions, all prompts, and all outputs count toward the context window size.
+If your session processes a large amount of tokens that exceed the context window, the framework throws the error LanguageModelSession.GenerationError.exceededContextWindowSize(_:). When you encounter the error, start a new session and try shortening your prompts. If you need to process a large amount of data that won’t fit in a single context window limit, break your data into smaller chunks, process each chunk in a separate session, and then combine the results.
+For more information on managing the context window size, see TN3193: Managing the on-device foundation model’s context window.
+Tune generation options and optimize performance
+To get the best results for your prompt, experiment with different generation options. GenerationOptions affects the runtime parameters of the model, and you can customize them for every request you make.
+// Customize the temperature to increase creativity.
+let options = GenerationOptions(temperature: 2.0)
+
+
+let session = LanguageModelSession()
+
+
+let prompt = "Write me a story about coffee."
+let response = try await session.respond(
+    to: prompt,
+    options: options
+)
+When you test apps that use the framework, use Xcode Instruments to understand more about the requests you make, like the time it takes to perform a request. When you make a request, you can access the Transcript entries that describe the actions the model takes during your LanguageModelSession.
